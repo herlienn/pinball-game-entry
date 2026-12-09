@@ -62,32 +62,35 @@ export function buildTable() {
     wall(TABLE.left, 360, TABLE.left, 540),
     // Outlane return guide: a ball that slips into the left channel rolls down these
     // two walls onto the left flipper instead of funnelling straight to the drain.
-    // A slow ball rolls along them and lands on the bat; a fast ball bounces off the
-    // steep first wall and can still fly over the flipper into the drain, so the
-    // outlane stays a real risk — it is a save, not a free pass.
-    wall(TABLE.left, 540, 462, 598),
-    wall(462, 598, 542, 610),
+    // The steep first wall is at ~30 degrees, not 45: a slow ball bounces off it
+    // gently, arcs down onto the shallow wall and is saved, but a very fast ball
+    // (vy ~1700) bounces up and over the raised flipper tip and drains — the
+    // outlane is a save, not a free pass, and the fastest entries still pay.
+    // The outer wall above stays closed (round 3): no ball escapes the table here.
+    wall(TABLE.left, 540, 480, 584),
+    wall(480, 584, 542, 610),
     // Right side: the mirror guide starts at the plunger's left wall, never over the lane,
     // then the plunger lane's outer wall runs the full height so no ball escapes.
     wall(TABLE.right, 260, TABLE.right, 640),
     wall(862, 360, 722, 435),
-    // Outlane return guide (right): the mirror of the left one. A ball that slips
-    // into the right channel rolls down these two walls onto the right flipper
-    // instead of funnelling straight to the drain. The steep wall starts on the
-    // plunger lane's wall — never over the lane, so a launch up the lane never
-    // touches it — and the shallow wall ends just past the right flipper pivot.
-    // A slow ball rolls along them and lands on the bat; a fast ball bounces off
-    // the steep first wall and can still fly over the flipper into the drain, so
-    // the outlane stays a real risk — it is a save, not a free pass.
-    wall(TABLE.laneLeft, 540, 800, 598),
-    wall(800, 598, 720, 610),
+    // Outlane return guide (right): the mirror of the left one. The steep first
+    // wall is at ~30 degrees, not 45: a slow ball bounces off it gently, arcs down
+    // onto the shallow wall and is saved, but a very fast ball (vy ~1700) bounces
+    // up and over the raised flipper tip and drains — the outlane is a save, not
+    // a free pass, and the fastest entries still pay.
+    wall(TABLE.laneLeft, 540, 786, 584),
+    wall(786, 584, 720, 610),
     // Plunger lane: its left wall ends at y=200, clear of the arch, so a launched ball
     // can follow the arch around instead of catching on the wall's top corner.
     wall(TABLE.laneLeft, 200, TABLE.laneLeft, 640),
     wall(TABLE.laneLeft, 640, TABLE.right, 640),
-    // Outlane dividers.
-    wall(500, 440, 500, 575),
-    wall(762, 440, 762, 575),
+    // Outlane dividers: they stop at y=505, not 575 — a very fast ball that
+    // bounces up off the steep guide wall passes under the divider's end and
+    // over the raised flipper tip instead of being bounced back by it. The
+    // divider still separates the rollover lanes (above y=440) from the
+    // outlane channel, and anything that slips under it still reaches a flipper.
+    wall(500, 440, 500, 505),
+    wall(762, 440, 762, 505),
     // Slingshots: each a triangle above its flipper pivot; the hypotenuse is the kicker.
     wall(538, 535, 600, 595, 'sling'),
     wall(538, 595, 600, 595),

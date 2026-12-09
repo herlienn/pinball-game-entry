@@ -79,18 +79,16 @@ export function stageShot(name, world) {
     state.ballNumber = 1;
     state.ballsLeft = 3;
     state.ballSave = 0;
-    // Ball just flipped off the left flipper, rising toward the bumpers; the flipper
-    // is still raised, one bumper is lit and flashing, one NEO lane is lit.
+    // Ball just flipped off the left flipper, rising toward the bumpers; the left
+    // flipper is still raised, one bumper is lit and flashing, one NEO lane is lit.
+    // Only the left flipper is raised — the right one rests, as in real play:
+    // a raised right flipper with no ball on it read as a mistake.
     state.ball.x = 575;
     state.ball.y = 560;
     state.ball.vx = -120;
     state.ball.vy = -300;
     state.table.flippers.left.angle = FLIPPER.activeAngle;
-    // Both flippers raised: the right one at rest would end at y 654 with its round
-    // cap reaching y 663, past the frame's bottom edge (the window ends at y 659) —
-    // a double flip keeps both bats whole in frame, and is a moment real play
-    // reaches all the time.
-    state.table.flippers.right.angle = Math.PI - FLIPPER.activeAngle;
+    state.table.flippers.right.angle = Math.PI - FLIPPER.restAngle;
     state.table.bumpers[0].lit = true;
     state.table.bumpers[0].flash = 0.25;
     state.table.bumpers[2].lit = true;
@@ -101,16 +99,19 @@ export function stageShot(name, world) {
     // lit bumper fits in frame. The window is placed by MEASURED text extents
     // (canvas measureText in the same browser): the left panel's text ends at x 266
     // ('NEO LANES — LIGHT ALL 3') and the right panel's starts at x 964 ('BONUS AT
-    // DRAIN × MULTIPLIER'), so at scale 1.85 the window (x 269-961, y 270-659)
-    // holds the lower bumper, the ball (~41 px), both flippers whole, the
-    // rollovers, the PEARL bank and both return guides, with ~3 px clear of every
-    // panel text on both sides and ~5 px clear of the bumper top and flipper tips.
-    // The score lives in the side panel the zoom crops out, so the shot also
-    // carries a score chip (the same real score, multiplier and ball) in its corner.
+    // DRAIN × MULTIPLIER'). At scale 1.85 the window (x 269-961, y 275-664) holds
+    // the lower bumper, the ball (~41 px), both flippers whole, the rollovers,
+    // the PEARL bank and both return guides, with ~3 px clear of every panel text
+    // on both sides. The resting right flipper's tip ends at y 654 with its round
+    // cap reaching y 663, so the window's bottom edge sits at 664 (1 px clear) —
+    // that is what sets the centre y at 469.4; the lower bumper's top (y 274) is
+    // grazed by under a pixel, invisible on the round bumper. The score lives in
+    // the side panel the zoom crops out, so the shot also carries a score chip
+    // (the same real score, multiplier and ball) in its corner.
     return {
       screen: SCREEN_PLAY,
       best: 5400,
-      camera: { x: 615, y: 464.5, scale: 1.85 },
+      camera: { x: 615, y: 469.4, scale: 1.85 },
       hud: { score: 5400, multiplier: 2, ballNumber: 1 },
     };
   }

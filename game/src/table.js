@@ -50,8 +50,13 @@ export function buildTable() {
     // wall onto the left flipper instead of letting it fall straight to the outlane.
     wall(TABLE.left, 260, TABLE.left, 360),
     wall(TABLE.left, 360, 540, 435),
-    wall(TABLE.left, 540, 500, 615),
-    wall(500, 615, 515, 676),
+    // Outlane return guide: a ball that slips into the left channel rolls down these
+    // two walls onto the left flipper instead of funnelling straight to the drain.
+    // A slow ball rolls along them and lands on the bat; a fast ball bounces off the
+    // steep first wall and can still fly over the flipper into the drain, so the
+    // outlane stays a real risk — it is a save, not a free pass.
+    wall(TABLE.left, 540, 462, 598),
+    wall(462, 598, 542, 610),
     // Right side: the mirror guide starts at the plunger's left wall, never over the lane,
     // then the plunger lane's outer wall runs the full height so no ball escapes.
     wall(TABLE.right, 260, TABLE.right, 640),

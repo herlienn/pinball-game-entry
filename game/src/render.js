@@ -348,12 +348,20 @@ export function createRenderer(canvas) {
   ];
   const PAUSED_LINES = ['The ball waits where it is.'];
 
-  /** Paint one frame: backdrop, panels, table, then a panel for the screen the game is on. */
-  function draw(state, screen, best) {
+  /** Paint one frame: backdrop, panels, table, then a panel for the screen the game is on.
+   * `camera` (field coords { x, y, scale }) zooms the view around one point: only the
+   * cover shot uses it, for a close-up of the action; the live game always sees the
+   * whole field. */
+  function draw(state, screen, best, camera) {
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.fillStyle = PALETTE.backdrop;
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.setTransform(view.scale, 0, 0, view.scale, view.x, view.y);
+    if (camera) {
+      context.translate(FIELD.width / 2, FIELD.height / 2);
+      context.scale(camera.scale, camera.scale);
+      context.translate(-camera.x, -camera.y);
+    }
     drawBackdrop();
     const viewState = { ...state, best };
     drawSidePanels(viewState);

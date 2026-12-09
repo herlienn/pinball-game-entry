@@ -1,13 +1,10 @@
-// The screenshot scenes behind ?shot=cover|ramp|bonus|over. The cover plays the real rules
-// forward from a fresh world for a fixed number of steps, steered by a simple autopilot
-// (flip when the ball drops toward a flipper, launch again after a drain), so the frame is
-// what a real game looks like and the same seed always gives the same frame. The other
-// scenes seed a plausible mid-game state — a ball riding the Coral Ramp, a PEARL BANK bonus
-// at x3, a finished game — and freeze it, so the renderer paints exactly that moment.
-import { STEP } from './config.js';
+// The screenshot scenes behind ?shot=cover|ramp|bonus|over. The cover stages one frozen
+// moment of real play — the ball just flipped off the left flipper, a bumper lit —
+// painted through a close-up camera so the ball reads clearly at a glance; the game
+// itself never zooms. The other scenes seed a plausible mid-game state and freeze it,
+// so the renderer paints exactly that moment.
+import { FLIPPER, STEP } from './config.js';
 import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE } from './render.js';
-
-const COVER_SECONDS = 22;
 
 /** Flip a side when the ball is falling toward that flipper. */
 function autopilot(state) {
@@ -75,33 +72,35 @@ export function stageShot(name, world) {
     state.frozen = true;
     return { screen: SCREEN_OVER, best: 18350 };
   }
-  if (name !== 'cover') {
+  if (name === 'cover') {
     world.reset();
-    for (let i = 0; i < 5 / STEP; i += 1) world.step(STEP, autopilot(state), true);
-    return { screen: SCREEN_TITLE, best: 0 };
+    state.score = 5400;
+    state.multiplier = 2;
+    state.ballNumber = 1;
+    state.ballsLeft = 3;
+    state.ballSave = 0;
+    // Ball just flipped off the left flipper, rising toward the bumpers; the flipper
+    // is still raised, one bumper is lit and flashing, one NEO lane is lit.
+    state.ball.x = 575;
+    state.ball.y = 560;
+    state.ball.vx = -120;
+    state.ball.vy = -300;
+    state.table.flippers.left.angle = FLIPPER.activeAngle;
+    state.table.bumpers[0].lit = true;
+    state.table.bumpers[0].flash = 0.25;
+    state.table.bumpers[2].lit = true;
+    state.table.rollovers[0].lit = true;
+    state.serving = false;
+    state.frozen = true;
+    // Close-up on the flipper action: the ball fills the frame instead of sitting
+    // 22 px wide in a full-table shot. The window (x 359-941, y 341-669) sits
+    // fully inside the field, so there is no empty band, both flippers fit whole
+    // (the right one at rest reaches y 690 on screen), and the side strips are
+    // only thin dark edges — no half-cut panel text. The full table, lit bumpers
+    // and score are in the other three shots.
+    return { screen: SCREEN_PLAY, best: 5400, camera: { x: 650, y: 505, scale: 2.2 } };
   }
   world.reset();
-  let charge = 0;
-  let launched = false;
-  for (let i = 0; i < COVER_SECONDS / STEP; i += 1) {
-    if (state.ballsLeft <= 0) {
-      world.reset();
-      charge = 0;
-      launched = false;
-    }
-    let input = autopilot(state);
-    if (state.serving) {
-      if (!launched) {
-        charge += STEP;
-        input = { ...input, plunger: charge < 0.85 };
-        if (charge >= 0.85) launched = true;
-      } else {
-        input = { ...input, plunger: false };
-        launched = false;
-        charge = 0;
-      }
-    }
-    world.step(STEP, input, false);
-  }
-  return { screen: SCREEN_PLAY, best: state.score };
+  for (let i = 0; i < 5 / STEP; i += 1) world.step(STEP, autopilot(state), true);
+  return { screen: SCREEN_TITLE, best: 0 };
 }

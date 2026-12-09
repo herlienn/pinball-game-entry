@@ -351,8 +351,10 @@ export function createRenderer(canvas) {
   /** Paint one frame: backdrop, panels, table, then a panel for the screen the game is on.
    * `camera` (field coords { x, y, scale }) zooms the view around one point: only the
    * cover shot uses it, for a close-up of the action; the live game always sees the
-   * whole field. */
-  function draw(state, screen, best, camera) {
+   * whole field. `hud` (cover only) draws the staged score as a chip in the frame's
+   * own corner — the close-up crops the side panel that carries the score in live
+   * play, so the chip shows the same real score, multiplier and ball in the shot. */
+  function draw(state, screen, best, camera, hud) {
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.fillStyle = PALETTE.backdrop;
     context.fillRect(0, 0, canvas.width, canvas.height);
@@ -366,6 +368,20 @@ export function createRenderer(canvas) {
     const viewState = { ...state, best };
     drawSidePanels(viewState);
     drawTable(viewState);
+    if (hud) {
+      // Score chip, in the frame's corner (field coords, no camera): the same
+      // score the live game's left panel shows, styled like that panel.
+      context.setTransform(view.scale, 0, 0, view.scale, view.x, view.y);
+      context.fillStyle = PALETTE.panel;
+      roundRect(24, 24, 320, 120, 14);
+      context.fill();
+      context.strokeStyle = PALETTE.accent;
+      context.lineWidth = 2;
+      context.stroke();
+      text('SCORE', 48, 62, 18, PALETTE.accent);
+      text(hud.score.toLocaleString('en-US'), 48, 102, 34, PALETTE.text);
+      text(`x${hud.multiplier}  ·  BALL ${hud.ballNumber} / ${BALLS}`, 48, 132, 17, PALETTE.muted);
+    }
     if (screen === SCREEN_TITLE) {
       TITLE_LINES[3] = bestLabel(best);
       drawPanel('NEON REEF PINBALL', TITLE_LINES, 'Press Enter or click to play');

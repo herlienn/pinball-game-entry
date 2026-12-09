@@ -50,6 +50,16 @@ export function buildTable() {
     // wall onto the left flipper instead of letting it fall straight to the outlane.
     wall(TABLE.left, 260, TABLE.left, 360),
     wall(TABLE.left, 360, 540, 435),
+    // Close the channel's outer side: the left wall used to stop at y=360, where the
+    // diagonal branches off, leaving x=404 open for y 360..540. A very fast ball
+    // (vy 1200-1300 from the top) reaches the flipper while it is falling back,
+    // catches the bat's underside and is thrown back up-left at ~500 px/s — straight
+    // out through that hole (the right side never had it: its outer wall runs the
+    // full height). With the side closed the thrown ball bounces back into the
+    // channel and the flipper gets a second chance, so the outlane guide catches
+    // the fast band too. The drain itself is untouched: the middle gap, the
+    // slingshot bounces and the out-of-table rule still drain a ball.
+    wall(TABLE.left, 360, TABLE.left, 540),
     // Outlane return guide: a ball that slips into the left channel rolls down these
     // two walls onto the left flipper instead of funnelling straight to the drain.
     // A slow ball rolls along them and lands on the bat; a fast ball bounces off the

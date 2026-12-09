@@ -86,19 +86,33 @@ export function stageShot(name, world) {
     state.ball.vx = -120;
     state.ball.vy = -300;
     state.table.flippers.left.angle = FLIPPER.activeAngle;
+    // Both flippers raised: the right one at rest would end at y 654 with its round
+    // cap reaching y 663, past the frame's bottom edge (the window ends at y 659) —
+    // a double flip keeps both bats whole in frame, and is a moment real play
+    // reaches all the time.
+    state.table.flippers.right.angle = Math.PI - FLIPPER.activeAngle;
     state.table.bumpers[0].lit = true;
     state.table.bumpers[0].flash = 0.25;
     state.table.bumpers[2].lit = true;
     state.table.rollovers[0].lit = true;
     state.serving = false;
     state.frozen = true;
-    // Close-up on the flipper action: the ball fills the frame instead of sitting
-    // 22 px wide in a full-table shot. The window (x 359-941, y 341-669) sits
-    // fully inside the field, so there is no empty band, both flippers fit whole
-    // (the right one at rest reaches y 690 on screen), and the side strips are
-    // only thin dark edges — no half-cut panel text. The full table, lit bumpers
-    // and score are in the other three shots.
-    return { screen: SCREEN_PLAY, best: 5400, camera: { x: 650, y: 505, scale: 2.2 } };
+    // Close-up on the flipper action, pulled back from the round-1 zoom (2.2) so a
+    // lit bumper fits in frame. The window is placed by MEASURED text extents
+    // (canvas measureText in the same browser): the left panel's text ends at x 266
+    // ('NEO LANES — LIGHT ALL 3') and the right panel's starts at x 964 ('BONUS AT
+    // DRAIN × MULTIPLIER'), so at scale 1.85 the window (x 269-961, y 270-659)
+    // holds the lower bumper, the ball (~41 px), both flippers whole, the
+    // rollovers, the PEARL bank and both return guides, with ~3 px clear of every
+    // panel text on both sides and ~5 px clear of the bumper top and flipper tips.
+    // The score lives in the side panel the zoom crops out, so the shot also
+    // carries a score chip (the same real score, multiplier and ball) in its corner.
+    return {
+      screen: SCREEN_PLAY,
+      best: 5400,
+      camera: { x: 615, y: 464.5, scale: 1.85 },
+      hud: { score: 5400, multiplier: 2, ballNumber: 1 },
+    };
   }
   world.reset();
   for (let i = 0; i < 5 / STEP; i += 1) world.step(STEP, autopilot(state), true);

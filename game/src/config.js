@@ -34,7 +34,8 @@ export const FLIPPER = {
   length: 84,
   // Left pivot (538, 612), right pivot (724, 612): tips rest 36 px apart, a ball wide.
   // The pivots sit directly under the slingshots' inner corners, and the inlanes feed
-  // straight onto them — a ball down the outer wall is the outlane's, and it drains.
+  // straight onto them; each outlane has a return guide that carries a slow ball down
+  // onto its flipper, while a fast ball can still fly past it into the drain.
   leftPivot: { x: 538, y: 612 },
   rightPivot: { x: 724, y: 612 },
   restAngle: (30 * Math.PI) / 180, // tip down toward the drain

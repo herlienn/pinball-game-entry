@@ -61,8 +61,16 @@ export function buildTable() {
     // then the plunger lane's outer wall runs the full height so no ball escapes.
     wall(TABLE.right, 260, TABLE.right, 640),
     wall(862, 360, 722, 435),
-    wall(TABLE.right, 640, 830, 650),
-    wall(830, 650, 747, 676),
+    // Outlane return guide (right): the mirror of the left one. A ball that slips
+    // into the right channel rolls down these two walls onto the right flipper
+    // instead of funnelling straight to the drain. The steep wall starts on the
+    // plunger lane's wall — never over the lane, so a launch up the lane never
+    // touches it — and the shallow wall ends just past the right flipper pivot.
+    // A slow ball rolls along them and lands on the bat; a fast ball bounces off
+    // the steep first wall and can still fly over the flipper into the drain, so
+    // the outlane stays a real risk — it is a save, not a free pass.
+    wall(TABLE.laneLeft, 540, 800, 598),
+    wall(800, 598, 720, 610),
     // Plunger lane: its left wall ends at y=200, clear of the arch, so a launched ball
     // can follow the arch around instead of catching on the wall's top corner.
     wall(TABLE.laneLeft, 200, TABLE.laneLeft, 640),

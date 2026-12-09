@@ -92,12 +92,21 @@ export function buildTable() {
     wall(500, 440, 500, 505),
     wall(762, 440, 762, 505),
     // Slingshots: each a triangle above its flipper pivot; the hypotenuse is the kicker.
-    wall(538, 535, 600, 595, 'sling'),
-    wall(538, 595, 600, 595),
-    wall(538, 535, 538, 595),
-    wall(724, 535, 662, 595, 'sling'),
-    wall(662, 595, 724, 595),
-    wall(724, 535, 724, 595),
+    // The triangle's bottom edge sits at y=580, not 595: at 595 its bottom-left
+    // corner (538,595) jutted into the ball's path down the return guide — a ball
+    // rolling down the guide at x=538 rides at y~597, so the corner (5 px from
+    // its centre) wedged it against the guide wall into a dead-ball pocket at
+    // ~(527,592), where neither flipper can reach it (22.8 px from the pivot,
+    // past the bat's 20 px contact radius) and only a nudge could free it.
+    // With the bottom raised, the ball rolls past the corner onto the flipper;
+    // the triangle still kicks through its hypotenuse, and the ball's path stays
+    // below the triangle, so it never slips inside it.
+    wall(538, 535, 600, 580, 'sling'),
+    wall(538, 580, 600, 580),
+    wall(538, 535, 538, 580),
+    wall(724, 535, 662, 580, 'sling'),
+    wall(662, 580, 724, 580),
+    wall(724, 535, 724, 580),
   ];
 
   const bumpers = [

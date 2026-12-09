@@ -189,10 +189,10 @@ export function createRenderer(canvas) {
     }
     context.stroke();
 
-    // Slingshots.
+    // Slingshots (drawn to match the physics triangles in table.js: bottom at y=580).
     for (const [x1, y1, x2, y2, x3, y3] of [
-      [538, 535, 600, 595, 538, 595],
-      [724, 535, 662, 595, 724, 595],
+      [538, 535, 600, 580, 538, 580],
+      [724, 535, 662, 580, 724, 580],
     ]) {
       context.fillStyle = PALETTE.sling;
       context.beginPath();

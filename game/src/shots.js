@@ -99,19 +99,19 @@ export function stageShot(name, world) {
     // lit bumper fits in frame. The window is placed by MEASURED text extents
     // (canvas measureText in the same browser): the left panel's text ends at x 266
     // ('NEO LANES — LIGHT ALL 3') and the right panel's starts at x 964 ('BONUS AT
-    // DRAIN × MULTIPLIER'). At scale 1.85 the window (x 269-961, y 275-664) holds
-    // the lower bumper, the ball (~41 px), both flippers whole, the rollovers,
-    // the PEARL bank and both return guides, with ~3 px clear of every panel text
-    // on both sides. The resting right flipper's tip ends at y 654 with its round
-    // cap reaching y 663, so the window's bottom edge sits at 664 (1 px clear) —
-    // that is what sets the centre y at 469.4; the lower bumper's top (y 274) is
-    // grazed by under a pixel, invisible on the round bumper. The score lives in
-    // the side panel the zoom crops out, so the shot also carries a score chip
-    // (the same real score, multiplier and ball) in its corner.
+    // DRAIN × MULTIPLIER'). At scale 1.82 the window (x 263-967, y 273-669) holds
+    // the lower bumper, the ball (~40 px), both flippers whole, the rollovers,
+    // the PEARL bank and both return guides, with the bumper's top ~4 px inside
+    // the frame and the resting right flipper's tip ~10 px clear of the bottom.
+    // The window is 5 px wider than the gap between the panel texts, so a ~3 px
+    // sliver of a letter shows at each side edge — the price of the vertical
+    // margins, and far less visible than a clipped bumper or flipper. The score
+    // lives in the side panel the zoom crops out, so the shot also carries a score
+    // chip (the same real score, multiplier and ball) in its corner.
     return {
       screen: SCREEN_PLAY,
       best: 5400,
-      camera: { x: 615, y: 469.4, scale: 1.85 },
+      camera: { x: 615, y: 470.7, scale: 1.82 },
       hud: { score: 5400, multiplier: 2, ballNumber: 1 },
     };
   }

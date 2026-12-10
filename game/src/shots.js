@@ -102,16 +102,25 @@ export function stageShot(name, world) {
     // DRAIN × MULTIPLIER'). At scale 1.84 the window (x 267-963, y 273-665) sits
     // fully between those texts, so no letter sliver shows at either edge — the
     // round-5 window at 1.82 was 5 px wider than the 698 px gap and left ~3 px
-    // slivers. The same scale leaves ~3 px of frame above the lower bumper and
-    // ~3 px below the resting right flipper's tip: the vertical span (bumper top
-    // to flipper tip, 388 field px) and the horizontal gap (698 px) cannot both
-    // have wide margins at once, so the window takes the balanced 3/3 split.
+    // slivers. Round 7 measured the 1.84 frame precisely (canvas pixels): bumper
+    // top at screen y=3, flipper tip bottom at y=716, zero bright pixels at
+    // either edge — the vertical margins were ~3 px each side. The camera is now
+    // at 1.835, the smallest scale that still clears the texts: window
+    // (x 266-964, y 273-665), vertical margins ~4 px top and bottom, still zero
+    // bright pixels at either edge (measured on the rendered frame). The 8 px
+    // target is geometrically out of reach: the content span (bumper top to
+    // flipper tip, 388 field px) against the 698 px text gap caps the balanced
+    // margin at ~5 px, and the last 0.4 field px of horizontal slack is what
+    // keeps the slivers at zero. The orbit band's gold edge crosses the top edge
+    // of the frame — the raised path continues out of the zoomed shot, as a road
+    // leaves the frame; the discrete content (bumper, flipper, ball) is fully
+    // inside.
     // The score lives in the side panel the zoom crops out, so the shot also
     // carries a score chip (the same real score, multiplier and ball) in its corner.
     return {
       screen: SCREEN_PLAY,
       best: 5400,
-      camera: { x: 615.2, y: 469.0, scale: 1.84 },
+      camera: { x: 615.2, y: 468.7, scale: 1.835 },
       hud: { score: 5400, multiplier: 2, ballNumber: 1 },
     };
   }
